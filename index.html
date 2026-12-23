@@ -3,45 +3,55 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KYRO BOT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYRO BOT V3</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#070b13;color:#fff;
+ margin:0;background:#070b13;color:white;
  font-family:Arial,sans-serif;
- min-height:100vh;
 }
 header{
- padding:20px;background:#101827;
+ padding:17px;background:#101827;
  border-bottom:1px solid #26364b;
  display:flex;align-items:center;gap:13px;
+ position:sticky;top:0;z-index:5;
 }
 .logo{
  width:48px;height:48px;border-radius:15px;
  display:grid;place-items:center;
  background:linear-gradient(135deg,#00f5b8,#007eac);
- font-size:25px;
- box-shadow:0 0 20px #00e5a055;
+ font-size:26px;
 }
 h2{margin:0;color:#00efb2}
 .status{color:#00e5a0;font-size:12px;margin-top:5px}
-main{max-width:650px;margin:auto;padding:18px}
-.profile{
- text-align:center;padding:22px 10px;
-}
+main{max-width:650px;margin:auto;padding:17px}
+.profile{text-align:center;padding:25px 10px}
 .avatar{
- width:75px;height:75px;border-radius:25px;
+ width:80px;height:80px;border-radius:25px;
  margin:auto;display:grid;place-items:center;
- font-size:38px;background:#122b37;
+ font-size:40px;background:#122b37;
  border:1px solid #00dba0;
 }
 .profile h3{margin-bottom:5px}
 .profile p{color:#8da3b9;font-size:13px}
+.section-title{color:#00eab0;font-size:14px;margin:22px 0 12px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.tool{
+ background:#111e30;border:1px solid #263c50;
+ padding:15px 10px;border-radius:14px;
+ color:white;text-align:left;cursor:pointer;
+}
+.tool:active{transform:scale(.97)}
+.tool b{display:block;color:#00eab0;margin-bottom:6px}
+.tool small{color:#91a5ba}
 #chat{
- height:48vh;min-height:300px;overflow:auto;
+ height:360px;overflow:auto;
  background:#0e1725;border:1px solid #23374b;
- padding:14px;border-radius:18px;
+ padding:12px;border-radius:17px;
 }
 .msg{
  padding:13px;margin:10px 0;
@@ -52,71 +62,120 @@ main{max-width:650px;margin:auto;padding:18px}
 .bot{background:#1b2b40;border:1px solid #293e54}
 .user{background:#006b50;margin-left:auto}
 .time{font-size:10px;color:#9eb3c5;margin-top:7px}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
 .quick button{
  background:#12283a;color:#00eab0;
  border:1px solid #1c695c;border-radius:20px;
- padding:9px 13px;
+ padding:9px 13px;cursor:pointer;
 }
-form{display:flex;gap:8px}
-input{
+form{display:flex;gap:8px;margin-top:12px}
+input[type=text]{
  flex:1;min-width:0;background:#111e30;
  border:1px solid #29435a;color:white;
- border-radius:12px;padding:15px;outline:none;
+ border-radius:12px;padding:15px;
 }
 .send{
  background:#00dca3;color:#00251b;
  border:0;border-radius:12px;padding:0 20px;
  font-weight:bold;
 }
-.typing{color:#8da3b9;font-size:12px;padding:8px}
-footer{text-align:center;color:#667b91;font-size:11px;padding:20px}
+.upload{
+ display:block;text-align:center;
+ background:#12283a;border:1px dashed #00dca3;
+ color:#00eab0;padding:14px;border-radius:12px;
+ margin-top:12px;cursor:pointer;
+}
+#preview{max-width:100%;max-height:220px;
+ display:none;margin:12px auto;border-radius:12px}
+footer{text-align:center;color:#667b91;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">🤖</div>
  <div>
   <h2>KYRO BOT</h2>
-  <div class="status">● ONLINE • DEMO</div>
+  <div class="status">● ONLINE • V3 DEMO</div>
  </div>
 </header>
 
 <main>
- <section class="profile">
-  <div class="avatar">🤖</div>
-  <h3>KYRO BOT Assistant</h3>
-  <p>Smart Bot • Fast Response • Version 2.0</p>
- </section>
+<section class="profile">
+ <div class="avatar">🤖</div>
+ <h3>KYRO BOT Assistant</h3>
+ <p>Smart Bot • AI Tools • Games • Version 3.0</p>
+</section>
 
- <div id="chat">
-  <div class="msg bot">
-   Halo! Selamat datang di KYRO BOT 🚀
-   
-   Saya siap membantu kamu.
-   Ketik .menu untuk melihat perintah.
-   <div class="time">KYRO BOT</div>
-  </div>
+<h4 class="section-title">⚡ ALL FEATURES</h4>
+<div class="grid">
+ <button class="tool" onclick="kirim('.removebg')">
+  <b>✂️ REMOVE BG</b><small>Hapus background foto</small>
+ </button>
+ <button class="tool" onclick="kirim('.hd')">
+  <b>✨ PHOTO HD</b><small>Tingkatkan kualitas foto</small>
+ </button>
+ <button class="tool" onclick="kirim('.tebak')">
+  <b>🎮 TEBAK-TEBAKAN</b><small>Main game tebak kata</small>
+ </button>
+ <button class="tool" onclick="kirim('.kuis')">
+  <b>🧠 KUIS</b><small>Uji pengetahuan kamu</small>
+ </button>
+ <button class="tool" onclick="kirim('.calc')">
+  <b>🧮 CALCULATOR</b><small>Kalkulator sederhana</small>
+ </button>
+ <button class="tool" onclick="kirim('.motivasi')">
+  <b>🔥 MOTIVASI</b><small>Kata-kata semangat</small>
+ </button>
+ <button class="tool" onclick="kirim('.ping')">
+  <b>🏓 PING</b><small>Cek respons bot</small>
+ </button>
+ <button class="tool" onclick="kirim('.menu')">
+  <b>📋 MENU</b><small>Semua perintah</small>
+ </button>
+</div>
+
+<h4 class="section-title">📸 IMAGE UPLOAD</h4>
+<label class="upload" for="file">
+ 📁 Pilih foto dari galeri
+</label>
+<input type="file" id="file" accept="image/*" hidden>
+<img id="preview">
+<div id="filename" style="color:#8da3b9;font-size:12px;text-align:center"></div>
+
+<h4 class="section-title">💬 CHAT ASSISTANT</h4>
+<div id="chat">
+ <div class="msg bot">
+  Halo! Selamat datang di KYRO BOT V3 🚀
+
+  Sekarang ada banyak fitur baru!
+  Ketik .menu untuk melihat perintah.
+  <div class="time">KYRO BOT</div>
  </div>
+</div>
 
- <div class="quick">
-  <button onclick="kirim('.menu')">.menu</button>
-  <button onclick="kirim('.ping')">.ping</button>
-  <button onclick="kirim('.owner')">.owner</button>
-  <button onclick="kirim('.info')">.info</button>
- </div>
+<div class="quick">
+ <button onclick="kirim('.menu')">.menu</button>
+ <button onclick="kirim('.tebak')">.tebak</button>
+ <button onclick="kirim('.motivasi')">.motivasi</button>
+ <button onclick="kirim('.ping')">.ping</button>
+</div>
 
- <form id="form">
-  <input id="pesan" placeholder="Ketik pesan atau perintah..." autocomplete="off">
-  <button class="send">➤</button>
- </form>
+<form id="form">
+ <input type="text" id="pesan"
+ placeholder="Ketik pesan atau perintah..." autocomplete="off">
+ <button class="send">➤</button>
+</form>
+
 </main>
-
-<footer>© 2026 KYRO BOT • Demo Assistant</footer>
+<footer>© 2026 KYRO BOT V3 • Made with ❤️</footer>
 
 <script>
 const chat=document.getElementById("chat");
 const input=document.getElementById("pesan");
+const file=document.getElementById("file");
+let selectedImage=null;
+let answer="";
 
 function tambah(teks,kelas){
  const d=document.createElement("div");
@@ -135,39 +194,158 @@ function kirim(teks){
  document.getElementById("form").requestSubmit();
 }
 
+file.addEventListener("change",()=>{
+ const f=file.files[0];
+ if(!f)return;
+
+ if(f.size>10*1024*1024){
+  alert("Ukuran foto maksimal 10 MB");
+  file.value="";
+  return;
+ }
+
+ selectedImage=f;
+ const url=URL.createObjectURL(f);
+ const preview=document.getElementById("preview");
+ preview.src=url;
+ preview.style.display="block";
+ document.getElementById("filename").textContent=
+ "Foto dipilih: "+f.name;
+ tambah("📸 Foto berhasil dipilih!","bot");
+});
+
+function random(arr){
+ return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function balas(p){
+ let r="Perintah tidak ditemukan! Ketik .menu untuk melihat menu.";
+
+ switch(true){
+
+ case p===".menu":
+ r=`🤖 KYRO BOT V3 MENU
+
+📸 IMAGE TOOLS
+.removebg — Hapus background
+.hd — Foto menjadi HD
+.foto — Panduan upload foto
+
+🎮 GAMES
+.tebak — Tebak-tebakan
+.kuis — Kuis pengetahuan
+.jawab [jawaban] — Jawab kuis
+
+🧠 TOOLS
+.calc 10+5 — Kalkulator
+.motivasi — Kata motivasi
+
+⚙️ SYSTEM
+.ping — Cek respons
+.owner — Info pemilik
+.info — Tentang bot`;
+ break;
+
+ case p===".ping":
+ r="🏓 PONG!\nKYRO BOT aktif dan siap membantu!";
+ break;
+
+ case p===".owner":
+ r="👑 OWNER KYRO BOT\nInformasi pemilik belum diatur.";
+ break;
+
+ case p===".info":
+ r="🤖 KYRO BOT V3\nSmart Assistant Demo.\nFitur gambar dan AI membutuhkan API.";
+ break;
+
+ case p===".foto":
+ r="📸 CARA UPLOAD FOTO\n1. Tekan Pilih foto dari galeri.\n2. Pilih gambar.\n3. Ketik .removebg atau .hd.\nCatatan: API pemrosesan belum terhubung.";
+ break;
+
+ case p===".removebg":
+ r=selectedImage
+ ? "✂️ Foto sudah dipilih!\nFitur Remove Background belum terhubung ke API. Backend diperlukan untuk menghasilkan PNG transparan."
+ : "📸 Pilih foto dari galeri terlebih dahulu, lalu ketik .removebg.";
+ break;
+
+ case p===".hd":
+ r=selectedImage
+ ? "✨ Foto sudah dipilih!\nFitur HD membutuhkan API pemrosesan gambar yang belum terhubung."
+ : "📸 Pilih foto dari galeri terlebih dahulu, lalu ketik .hd.";
+ break;
+
+ case p===".tebak":
+ answer="komputer";
+ r="🎮 TEBAK-TEBAKAN!\nAku punya layar dan keyboard. Aku bisa digunakan untuk mengetik dan bermain game. Apakah aku?\n\nKetik .jawab [jawaban]";
+ break;
+
+ case p===".kuis":
+ answer="jakarta";
+ r="🧠 KUIS PENGETAHUAN\nApa ibu kota Indonesia?\n\nKetik .jawab [jawaban]";
+ break;
+
+ case p.startsWith(".jawab "):
+ const a=p.slice(7).trim();
+ if(!answer){
+  r="Mulai permainan dengan .tebak atau .kuis dulu!";
+ }else if(a===answer){
+  r="🎉 BENAR! Hebat, jawaban kamu tepat!";
+  answer="";
+ }else{
+  r="❌ Belum tepat! Coba lagi.";
+ }
+ break;
+
+ case p===".motivasi":
+ r=random([
+ "🔥 Jangan menyerah! Setiap langkah kecil tetap berarti.",
+ "🚀 Terus belajar, terus berkembang!",
+ "💡 Kesalahan adalah bagian dari proses belajar.",
+ "🌟 Fokus pada kemajuan, bukan kesempurnaan."
+ ]);
+ break;
+
+ case p.startsWith(".calc "):
+ const exp=p.slice(6).replace(/\s/g,"");
+ const m=exp.match(/^(-?\d+(?:\.\d+)?)([+\-*/])(-?\d+(?:\.\d+)?)$/);
+ if(!m){
+  r="Contoh penggunaan:\n.calc 10+5\n.calc 20/4";
+ }else{
+  const a=Number(m[1]),b=Number(m[3]);
+  if(m[2]==="/"&&b===0){
+   r="Tidak bisa membagi dengan nol.";
+  }else{
+   const hasil={
+    "+":a+b,"-":a-b,"*":a*b,"/":a/b
+   }[m[2]];
+   r="🧮 HASIL: "+hasil;
+  }
+ }
+ break;
+
+ default:
+ r="Aku belum mengerti perintah itu.\nKetik .menu untuk melihat fitur.";
+ }
+ return r;
+}
+
 document.getElementById("form").addEventListener("submit",e=>{
  e.preventDefault();
  const p=input.value.trim().toLowerCase();
  if(!p)return;
+
  tambah(input.value,"user");
  input.value="";
+
  const typing=document.createElement("div");
  typing.className="typing";
  typing.textContent="KYRO BOT sedang mengetik...";
  chat.appendChild(typing);
- chat.scrollTop=chat.scrollHeight;
 
  setTimeout(()=>{
   typing.remove();
-  let r;
-  switch(p){
-   case ".menu":
-    r="🤖 KYRO BOT MENU\n\n.menu — Daftar menu\n.ping — Cek kecepatan respons\n.owner — Info pemilik\n.info — Tentang bot";
-    break;
-   case ".ping":
-    r="🏓 PONG!\nKYRO BOT aktif dan siap membantu!";
-    break;
-   case ".owner":
-    r="👑 OWNER KYRO BOT\nInformasi pemilik belum diatur.";
-    break;
-   case ".info":
-    r="🤖 KYRO BOT v2.0\nBot demo dengan tampilan modern.\nStatus: Online (Demo)";
-    break;
-   default:
-    r="Perintah tidak ditemukan! Ketik .menu untuk melihat daftar perintah.";
-  }
-  tambah(r,"bot");
- },700);
+  tambah(balas(p),"bot");
+ },500);
 });
 </script>
 </body>
