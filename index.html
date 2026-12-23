@@ -1,74 +1,174 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KYRO BOT</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#101a2b;border-bottom:1px solid #26364b}
-h2{margin:0;color:#00e5a0}
-main{max-width:600px;margin:25px auto;padding:15px}
-#chat{height:55vh;overflow:auto;background:#101a2b;padding:15px;border-radius:15px}
-.msg{padding:12px;margin:10px 0;border-radius:12px;line-height:1.5;white-space:pre-line}
-.bot{background:#1d3044}
-.user{background:#006d55;text-align:right}
-form{display:flex;gap:8px;margin-top:15px}
-input{flex:1;min-width:0;padding:14px;border:0;border-radius:10px;background:#172438;color:white}
-button{border:0;border-radius:10px;background:#00c991;color:#001b14;padding:0 18px;font-weight:bold}
-small{color:#9eafc4}
+body{
+ margin:0;background:#070b13;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:20px;background:#101827;
+ border-bottom:1px solid #26364b;
+ display:flex;align-items:center;gap:13px;
+}
+.logo{
+ width:48px;height:48px;border-radius:15px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#00f5b8,#007eac);
+ font-size:25px;
+ box-shadow:0 0 20px #00e5a055;
+}
+h2{margin:0;color:#00efb2}
+.status{color:#00e5a0;font-size:12px;margin-top:5px}
+main{max-width:650px;margin:auto;padding:18px}
+.profile{
+ text-align:center;padding:22px 10px;
+}
+.avatar{
+ width:75px;height:75px;border-radius:25px;
+ margin:auto;display:grid;place-items:center;
+ font-size:38px;background:#122b37;
+ border:1px solid #00dba0;
+}
+.profile h3{margin-bottom:5px}
+.profile p{color:#8da3b9;font-size:13px}
+#chat{
+ height:48vh;min-height:300px;overflow:auto;
+ background:#0e1725;border:1px solid #23374b;
+ padding:14px;border-radius:18px;
+}
+.msg{
+ padding:13px;margin:10px 0;
+ border-radius:13px;white-space:pre-line;
+ line-height:1.5;font-size:14px;
+ max-width:90%;overflow-wrap:anywhere;
+}
+.bot{background:#1b2b40;border:1px solid #293e54}
+.user{background:#006b50;margin-left:auto}
+.time{font-size:10px;color:#9eb3c5;margin-top:7px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.quick button{
+ background:#12283a;color:#00eab0;
+ border:1px solid #1c695c;border-radius:20px;
+ padding:9px 13px;
+}
+form{display:flex;gap:8px}
+input{
+ flex:1;min-width:0;background:#111e30;
+ border:1px solid #29435a;color:white;
+ border-radius:12px;padding:15px;outline:none;
+}
+.send{
+ background:#00dca3;color:#00251b;
+ border:0;border-radius:12px;padding:0 20px;
+ font-weight:bold;
+}
+.typing{color:#8da3b9;font-size:12px;padding:8px}
+footer{text-align:center;color:#667b91;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
 <header>
-<h2>🤖 KYRO BOT</h2>
-<small>Online • Demo Assistant</small>
+ <div class="logo">🤖</div>
+ <div>
+  <h2>KYRO BOT</h2>
+  <div class="status">● ONLINE • DEMO</div>
+ </div>
 </header>
+
 <main>
-<div id="chat">
-<div class="msg bot">Halo! Saya KYRO BOT 🤖
-Ketik .menu untuk melihat perintah.</div>
-</div>
-<form id="form">
-<input id="pesan" placeholder="Ketik perintah..." autocomplete="off">
-<button>Kirim</button>
-</form>
+ <section class="profile">
+  <div class="avatar">🤖</div>
+  <h3>KYRO BOT Assistant</h3>
+  <p>Smart Bot • Fast Response • Version 2.0</p>
+ </section>
+
+ <div id="chat">
+  <div class="msg bot">
+   Halo! Selamat datang di KYRO BOT 🚀
+   
+   Saya siap membantu kamu.
+   Ketik .menu untuk melihat perintah.
+   <div class="time">KYRO BOT</div>
+  </div>
+ </div>
+
+ <div class="quick">
+  <button onclick="kirim('.menu')">.menu</button>
+  <button onclick="kirim('.ping')">.ping</button>
+  <button onclick="kirim('.owner')">.owner</button>
+  <button onclick="kirim('.info')">.info</button>
+ </div>
+
+ <form id="form">
+  <input id="pesan" placeholder="Ketik pesan atau perintah..." autocomplete="off">
+  <button class="send">➤</button>
+ </form>
 </main>
+
+<footer>© 2026 KYRO BOT • Demo Assistant</footer>
+
 <script>
 const chat=document.getElementById("chat");
-const form=document.getElementById("form");
-const pesan=document.getElementById("pesan");
+const input=document.getElementById("pesan");
 
 function tambah(teks,kelas){
- const div=document.createElement("div");
- div.className="msg "+kelas;
- div.textContent=teks;
- chat.appendChild(div);
+ const d=document.createElement("div");
+ d.className="msg "+kelas;
+ d.textContent=teks;
+ const t=document.createElement("div");
+ t.className="time";
+ t.textContent=kelas==="bot"?"KYRO BOT":"Kamu";
+ d.appendChild(t);
+ chat.appendChild(d);
  chat.scrollTop=chat.scrollHeight;
 }
 
-form.addEventListener("submit",function(e){
+function kirim(teks){
+ input.value=teks;
+ document.getElementById("form").requestSubmit();
+}
+
+document.getElementById("form").addEventListener("submit",e=>{
  e.preventDefault();
- const p=pesan.value.trim().toLowerCase();
+ const p=input.value.trim().toLowerCase();
  if(!p)return;
- tambah(pesan.value,"user");
- pesan.value="";
- let balasan="";
- if(p===".menu"){
- balasan="🤖 KYRO BOT MENU\n\n.menu - Daftar menu\n.ping - Cek bot\n.owner - Info pemilik\n.info - Tentang bot";
- }else if(p===".ping"){
- balasan="Pong! 🏓\nKYRO BOT aktif.";
- }else if(p===".owner"){
- balasan="👑 OWNER KYRO BOT\nInformasi pemilik belum diatur.";
- }else if(p===".info"){
- balasan="KYRO BOT adalah bot demo buatan sendiri.";
- }else{
- balasan="Perintah tidak ditemukan. Ketik .menu";
- }
- tambah(balasan,"bot");
+ tambah(input.value,"user");
+ input.value="";
+ const typing=document.createElement("div");
+ typing.className="typing";
+ typing.textContent="KYRO BOT sedang mengetik...";
+ chat.appendChild(typing);
+ chat.scrollTop=chat.scrollHeight;
+
+ setTimeout(()=>{
+  typing.remove();
+  let r;
+  switch(p){
+   case ".menu":
+    r="🤖 KYRO BOT MENU\n\n.menu — Daftar menu\n.ping — Cek kecepatan respons\n.owner — Info pemilik\n.info — Tentang bot";
+    break;
+   case ".ping":
+    r="🏓 PONG!\nKYRO BOT aktif dan siap membantu!";
+    break;
+   case ".owner":
+    r="👑 OWNER KYRO BOT\nInformasi pemilik belum diatur.";
+    break;
+   case ".info":
+    r="🤖 KYRO BOT v2.0\nBot demo dengan tampilan modern.\nStatus: Online (Demo)";
+    break;
+   default:
+    r="Perintah tidak ditemukan! Ketik .menu untuk melihat daftar perintah.";
+  }
+  tambah(r,"bot");
+ },700);
 });
 </script>
 </body>
 </html>
-
