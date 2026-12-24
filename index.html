@@ -156,8 +156,9 @@ footer{text-align:center;color:#667b91;font-size:11px;padding:25px}
 </div>
 
 <input type="file" id="file" accept="image/*" hidden>
-
+<div id="photoDraft"></div>
 <form id="form">
+
   <button type="button" class="send"
   onclick="file.click()">📷</button>
 
@@ -206,32 +207,26 @@ file.addEventListener("change", () => {
   }
 
   if (f.size > 10 * 1024 * 1024) {
-    alert("Maksimal 10 MB!");
+    alert("Maksimal 10 MB");
     file.value = "";
     return;
   }
 
-  const d = document.createElement("div");
-  d.className = "msg user";
+  selectedImage = f;
+
+  const draft = document.getElementById("photoDraft");
+  draft.innerHTML = "";
 
   const img = document.createElement("img");
   img.src = URL.createObjectURL(f);
-  img.style.width = "100%";
-  img.style.maxWidth = "280px";
+  img.style.width = "150px";
   img.style.borderRadius = "12px";
 
-  const t = document.createElement("div");
-  t.className = "time";
-  t.textContent = "📷 Foto terkirim";
+  const label = document.createElement("p");
+  label.textContent = "📷 Foto siap dikirim. Tekan ➤";
 
-  d.appendChild(img);
-  d.appendChild(t);
-  chat.appendChild(d);
-
-  chat.scrollTop = chat.scrollHeight;
-  file.value = "";
+  draft.append(img, label);
 });
-
 function random(arr){
  return arr[Math.floor(Math.random()*arr.length)];
 }
@@ -347,7 +342,7 @@ function balas(p){
  return r;
 }
 
-document.getElementById("form").addEventListener("submit",e=>{
+document.getElementById("form").addEventListener
  e.preventDefault();
  const p=input.value.trim().toLowerCase();
  if(!p)return;
