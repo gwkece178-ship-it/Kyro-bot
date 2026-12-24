@@ -136,12 +136,6 @@ footer{text-align:center;color:#667b91;font-size:11px;padding:25px}
 </div>
 
 <h4 class="section-title">📸 IMAGE UPLOAD</h4>
-<label class="upload" for="file">
- 📁 Pilih foto dari galeri
-</label>
-<input type="file" id="file" accept="image/*" hidden>
-<img id="preview">
-<div id="filename" style="color:#8da3b9;font-size:12px;text-align:center"></div>
 
 <h4 class="section-title">💬 CHAT ASSISTANT</h4>
 <div id="chat">
@@ -161,10 +155,17 @@ footer{text-align:center;color:#667b91;font-size:11px;padding:25px}
  <button onclick="kirim('.ping')">.ping</button>
 </div>
 
+<input type="file" id="file" accept="image/*" hidden>
+
 <form id="form">
- <input type="text" id="pesan"
- placeholder="Ketik pesan atau perintah..." autocomplete="off">
- <button class="send">➤</button>
+  <button type="button" class="send"
+  onclick="file.click()">📷</button>
+
+  <input type="text" id="pesan"
+  placeholder="Ketik pesan atau perintah..."
+  autocomplete="off">
+
+  <button class="send" type="submit">➤</button>
 </form>
 
 </main>
@@ -194,24 +195,41 @@ function kirim(teks){
  document.getElementById("form").requestSubmit();
 }
 
-file.addEventListener("change",()=>{
- const f=file.files[0];
- if(!f)return;
+file.addEventListener("change", () => {
+  const f = file.files[0];
+  if (!f) return;
 
- if(f.size>10*1024*1024){
-  alert("Ukuran foto maksimal 10 MB");
-  file.value="";
-  return;
- }
+  if (!f.type.startsWith("image/")) {
+    alert("Pilih gambar!");
+    file.value = "";
+    return;
+  }
 
- selectedImage=f;
- const url=URL.createObjectURL(f);
- const preview=document.getElementById("preview");
- preview.src=url;
- preview.style.display="block";
- document.getElementById("filename").textContent=
- "Foto dipilih: "+f.name;
- tambah("📸 Foto berhasil dipilih!","bot");
+  if (f.size > 10 * 1024 * 1024) {
+    alert("Maksimal 10 MB!");
+    file.value = "";
+    return;
+  }
+
+  const d = document.createElement("div");
+  d.className = "msg user";
+
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(f);
+  img.style.width = "100%";
+  img.style.maxWidth = "280px";
+  img.style.borderRadius = "12px";
+
+  const t = document.createElement("div");
+  t.className = "time";
+  t.textContent = "📷 Foto terkirim";
+
+  d.appendChild(img);
+  d.appendChild(t);
+  chat.appendChild(d);
+
+  chat.scrollTop = chat.scrollHeight;
+  file.value = "";
 });
 
 function random(arr){
