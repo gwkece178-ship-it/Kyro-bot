@@ -342,8 +342,8 @@ function balas(p){
  return r;
 }
 
-document.getElementById("form").addEventListener
- e.preventDefault();
+document.getElementById("form").addEventListener("submit", (e) => {
+e.preventDefault();
  const p=input.value.trim().toLowerCase();
  if(!p)return;
 
@@ -354,12 +354,13 @@ document.getElementById("form").addEventListener
  typing.className="typing";
  typing.textContent="KYRO BOT sedang mengetik...";
  chat.appendChild(typing);
-
- setTimeout(()=>{
-  typing.remove();
-  tambah(balas(p),"bot");
- },500);
+chat.scrollTop=chat.scrollHeight;
+setTimeout(()=>{
+ typing.remove();
+ tambah(balas(p),"bot");
+},500);
 });
 </script>
 </body>
 </html>
+ 
