@@ -365,11 +365,41 @@ document.getElementById("photoDraft").innerHTML="";
  typing.textContent="KYRO BOT sedang mengetik...";
  chat.appendChild(typing);
 chat.scrollTop=chat.scrollHeight;
-setTimeout(()=>{
+setTimeout(async()=>{
  typing.remove();
- tambah(balas(p),"bot");
+ if(p===".hd" && selectedImage){
+   tambah("⏳ Lagi di-HD-in pake AI, tunggu 10-20 detik...","bot");
+   const reader=new FileReader();
+   reader.onload=async()=>{
+     try{
+       const r=await fetch("/api/hd",{
+         method:"POST",
+         headers:{"Content-Type":"application/json"},
+         body:JSON.stringify({image:reader.result})
+       });
+       const data=await r.json();
+       if(data.output){
+         tambah("✨ Nih versi HD benerannya:","bot");
+         const img=document.createElement("img");
+         img.src=data.output;
+         img.style.maxWidth="220px";
+         img.style.borderRadius="12px";
+         img.style.display="block";
+         img.style.marginTop="8px";
+         chat.appendChild(img);
+         chat.scrollTop=chat.scrollHeight;
+       }else{
+         tambah("❌ Gagal HD: "+JSON.stringify(data),"bot");
+       }
+     }catch(e){
+       tambah("❌ Error: "+e.message,"bot");
+     }
+   };
+   reader.readAsDataURL(selectedImage);
+ }else{
+   tambah(balas(p),"bot");
+ }
 },500);
-});
 </script>
 </body>
 </html>
