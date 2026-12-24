@@ -345,11 +345,21 @@ function balas(p){
 document.getElementById("form").addEventListener("submit", (e) => {
 e.preventDefault();
  const p=input.value.trim().toLowerCase();
- if(!p)return;
+if(!p && !selectedImage)return;
 
- tambah(input.value,"user");
- input.value="";
-
+ tambah(input.value || "📷 Foto","user");
+if(selectedImage){
+ const img=document.createElement("img");
+ img.src=URL.createObjectURL(selectedImage);
+ img.style.maxWidth="200px";
+ img.style.borderRadius="12px";
+ img.style.display="block";
+ img.style.marginLeft="auto";
+ img.style.marginTop="8px";
+ chat.appendChild(img);
+}
+input.value="";
+document.getElementById("photoDraft").innerHTML="";
  const typing=document.createElement("div");
  typing.className="typing";
  typing.textContent="KYRO BOT sedang mengetik...";
