@@ -20,7 +20,10 @@ export default async function handler(req,res){
   let data=await r.json();
   if(!r.ok)return res.status(500).json(data);
 
-  while(data.status!=="succeeded" && data.status!=="failed"){
+while (
+  data.status === "starting" ||
+  data.status === "processing"
+) {
    await new Promise(s=>setTimeout(s,2000));
    r=await fetch(data.urls.get,{
     headers:{"Authorization":"Bearer "+process.env.REPLICATE_API_TOKEN}
