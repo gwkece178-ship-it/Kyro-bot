@@ -372,12 +372,23 @@ setTimeout(async()=>{
    const reader=new FileReader();
    reader.onload=async()=>{
      try{
-       const r=await fetch("/api/hd",{
+       const r=await fetch("https://kyro-bot-ten.vercel.app/api/hd",{
          method:"POST",
          headers:{"Content-Type":"application/json"},
          body:JSON.stringify({image:reader.result})
        });
-       const data=await r.json();
+       const text = await r.text();
+let data;
+
+try {
+  data = JSON.parse(text);
+} catch {
+  throw new Error("API Vercel tidak mengembalikan JSON: " + text.slice(0,150));
+}
+
+if (!r.ok) {
+  throw new Error(data.error || "API gagal memproses foto");
+}
        if(data.output){
          tambah("✨ Nih versi HD benerannya:","bot");
          const img=document.createElement("img");
