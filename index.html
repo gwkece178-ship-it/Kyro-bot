@@ -206,12 +206,11 @@ file.addEventListener("change", () => {
     return;
   }
 
-  if (f.size > 10 * 1024 * 1024) {
-    alert("Maksimal 10 MB");
-    file.value = "";
-    return;
+  if (f.size > 3 * 1024 * 1024) {
+  alert("Maksimal ukuran foto 3 MB untuk sementara!");
+  file.value = "";
+  return;
   }
-
   selectedImage = f;
 
   const draft = document.getElementById("photoDraft");
